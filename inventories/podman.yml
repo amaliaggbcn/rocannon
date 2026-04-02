@@ -1,32 +1,10 @@
 all:
   hosts:
-    linuxone-rhel:
+    ubuntu:
       ansible_host: 127.0.0.1
       ansible_port: 2222
       ansible_user: rocannon
       ansible_password: rocannon
       ansible_become: true
       ansible_become_password: rocannon
-      ansible_ssh_extra_args: "-o StrictHostKeyChecking=no"
-    linuxone-sles:
-      ansible_host: 127.0.0.1
-      ansible_port: 2223
-      ansible_user: rocannon
-      ansible_password: rocannon
-      ansible_become: true
-      ansible_become_password: rocannon
-      ansible_ssh_extra_args: "-o StrictHostKeyChecking=no"
-    linuxone-ubuntu:
-      ansible_host: 127.0.0.1
-      ansible_port: 2224
-      ansible_user: rocannon
-      ansible_password: rocannon
-      ansible_become: true
-      ansible_become_password: rocannon
-      ansible_ssh_extra_args: "-o StrictHostKeyChecking=no"
-  children:
-    linuxone:
-      hosts:
-        linuxone-rhel:
-        linuxone-sles:
-        linuxone-ubuntu:
+      ansible_ssh_extra_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"

@@ -1,0 +1,10 @@
+all:
+  hosts:
+    demo:
+      ansible_host: 127.0.0.1
+      ansible_port: 2225
+      ansible_user: rocannon
+      ansible_password: rocannon
+      ansible_become: true
+      ansible_become_password: rocannon
+      ansible_ssh_extra_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
