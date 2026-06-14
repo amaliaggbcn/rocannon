@@ -72,6 +72,11 @@ async def main() -> None:
         },
     )
     async with ClaudeSDKClient(options=options) as client:
+        # The first query spawns and connects the MCP server, which lags; drain
+        # a throwaway turn so the real prompts see the tools.
+        await client.query("Which host can you manage?")
+        async for _ in client.receive_response():
+            pass
         for prompt in PROMPTS:
             print(f"\nUSER: {prompt}")
             await client.query(prompt)
